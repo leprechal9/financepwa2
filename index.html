@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinancePro VIP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2489/2489756.png">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="dark-mode">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>💰</span> 
+            <span>FINANCE<b style="color: var(--primary);">PRO</b> <small style="font-size: 0.6rem; vertical-align: middle;">VIP</small></span>
+        </div>
+        <nav>
+            <button onclick="mostrarTela('dashboard')" class="nav-link active" id="nav-dashboard">
+                <i class="fas fa-chart-pie"></i><span>Início</span>
+            </button>
+            <button onclick="mostrarTela('entrada')" class="nav-link" id="nav-entrada">
+                <i class="fas fa-arrow-circle-up"></i><span>Ganhos</span>
+            </button>
+            <button onclick="mostrarTela('saida')" class="nav-link" id="nav-saida">
+                <i class="fas fa-arrow-circle-down"></i><span>Gastos</span>
+            </button>
+            <button onclick="mostrarTela('metas')" class="nav-link" id="nav-metas">
+                <i class="fas fa-bullseye"></i><span>Metas</span>
+            </button>
+            <button onclick="mostrarTela('config')" class="nav-link" id="nav-config">
+                <i class="fas fa-crown"></i><span>Ajustes</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <div id="tela-dashboard" class="tela">
+                <div class="header-mobile-view">
+                    <div class="logo-mini">💰 FINANCE<b>PRO</b></div>
+                    <button onclick="toggleTheme()" class="btn-theme"><i class="fas fa-moon"></i></button>
+                </div>
+
+                <div class="card-saldo-premium">
+                    <small>SALDO DISPONÍVEL</small>
+                    <h1 id="tot-saldo">R$ 0,00</h1>
+                    <div class="progress-bar-bg">
+                        <div id="barra-progresso" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="resumo-grid">
+                    <div class="resumo-item">
+                        <small>Entradas</small>
+                        <strong id="tot-ent" style="color: #10b981;">R$ 0,00</strong>
+                    </div>
+                    <div class="resumo-item">
+                        <small>Saídas</small>
+                        <strong id="tot-sai" style="color: #f43f5e;">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <div class="chart-container"><canvas id="meuGrafico"></canvas></div>
+
+                <div class="history-section">
+                    <div class="flex-row-between">
+                        <h3>Histórico</h3>
+                        <select id="filtro-mes" class="select-mes" onchange="render()"></select>
+                    </div>
+                    <div id="lista" class="transacoes-lista"></div>
+                </div>
+            </div>
+
+            <div id="tela-entrada" class="tela hidden">
+                <h2>Novo Ganho 💰</h2>
+                <div class="card-form">
+                    <input type="text" id="d-ent" placeholder="O que você recebeu?">
+                    <input type="number" id="v-ent" placeholder="Valor R$" inputmode="decimal">
+                    <select id="cat-ent"></select>
+                    <button onclick="salvar('entrada')" class="btn-confirm btn-ganho">Confirmar Receita</button>
+                </div>
+            </div>
+
+            <div id="tela-saida" class="tela hidden">
+                <h2>Novo Gasto 💸</h2>
+                <div class="card-form">
+                    <input type="text" id="d-sai" placeholder="O que você pagou?">
+                    <input type="number" id="v-sai" placeholder="Valor R$" inputmode="decimal">
+                    <select id="cat-sai"></select>
+                    <button onclick="salvar('saida')" class="btn-confirm btn-gasto">Confirmar Despesa</button>
+                </div>
+            </div>
+
+            <div id="tela-metas" class="tela hidden">
+                <h2>🎯 Minhas Metas</h2>
+                <div class="card-form">
+                    <input type="text" id="meta-nome" placeholder="Nome da Meta">
+                    <input type="number" id="meta-valor" placeholder="Valor Alvo R$">
+                    <button onclick="salvarMeta()" class="btn-confirm" style="background: var(--primary);">Criar Meta</button>
+                </div>
+                <div id="lista-metas"></div>
+            </div>
+
+            <div id="tela-config" class="tela hidden">
+                <h2>Ajustes ⚙️</h2>
+                <div class="card-form">
+                    <h3>Categorias</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="nova-cat-emoji" placeholder="🚀" style="width: 60px; text-align: center;">
+                        <input type="text" id="nova-cat-nome" placeholder="Nome">
+                    </div>
+                    <button onclick="addCategoria()" class="btn-confirm" style="background: var(--primary);">Adicionar</button>
+                </div>
+                <div id="lista-categorias"></div>
+                <button onclick="limparTudo()" class="btn-danger">Limpar Tudo</button>
+            </div>
+
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
